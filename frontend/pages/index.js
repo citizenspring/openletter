@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import fetch from 'node-fetch';
 import Faq from '../components/Faq';
 import Footer from '../components/Footer';
 import { withIntl } from '../lib/i18n';
+import { apiFetch } from '../lib/api';
 import Card from '../components/Card';
 import NumberFormat from 'react-number-format';
 import Head from 'next/head';
@@ -191,7 +191,7 @@ async function fetchFromAPI(path, timeoutMs = 5000) {
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    result = await fetch(`${process.env.API_URL}${path}`, {
+    result = await apiFetch(`${process.env.API_URL}${path}`, {
       signal: controller.signal,
     });
     clearTimeout(timeoutId); // Clear timeout on successful response

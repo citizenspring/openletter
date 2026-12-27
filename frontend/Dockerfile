@@ -16,6 +16,10 @@ RUN npm ci
 # Build the application
 RUN npm run build
 
+# Server-side API calls stay on Coolify's Docker network (see lib/api.js).
+# Set after the build, which runs outside that network.
+ENV INTERNAL_API_URL=http://coolify-proxy
+
 # Expose the port the app runs on
 EXPOSE 3000
 
